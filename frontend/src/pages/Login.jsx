@@ -1,6 +1,6 @@
 import { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { BASE_URL } from "../config.js";
+import { authRequest } from "../utils/authRequest.js";
 import { toast } from "react-toastify";
 import { authContext } from "../context/AuthContext.jsx";
 import { HashLoader } from "react-spinners";
@@ -23,18 +23,7 @@ const Login = () => {
     event.preventDefault();
     setLoading(true);
     try {
-      const res = await fetch(`${BASE_URL}/auth/login`, {
-        method: "post",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-      const result = await res.json();
-
-      if (!res.ok) {
-        throw new Error(result.message);
-      }
+      const result = await authRequest("login", formData);
 
       dispatch({
         type: "LOGIN_SUCCESS",
@@ -44,8 +33,6 @@ const Login = () => {
           role: result.role,
         },
       });
-
-      console.log(result, "login data");
 
       toast.success(result.message);
       navigate("/home");

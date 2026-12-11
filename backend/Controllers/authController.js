@@ -13,8 +13,16 @@ const generateToken = (user) => {
   );
 };
 
+const validCredentials = (email, password) =>
+  typeof email === "string" && email.includes("@") && email.length <= 254 &&
+  typeof password === "string" && password.length > 0 && password.length <= 256;
+
 export const register = async (req, res) => {
-  const { email, password, name, role, photo, gender } = req.body;
+  const { email, password, name, role, photo, gender } = req.body ?? {};
+  if (!validCredentials(email, password) || typeof name !== "string" || !name.trim() ||
+      !["patient", "doctor"].includes(role)) {
+    return res.status(400).json({ success: false, message: "Enter valid registration details." });
+  }
   try {
     let user = null;
     if (role === "patient") {
@@ -67,7 +75,10 @@ export const register = async (req, res) => {
 };
 
 export const login = async (req, res) => {
-  const { email, password } = req.body;
+  const { email, password } = req.body ?? {};
+  if (!validCredentials(email, password)) {
+    return res.status(400).json({ success: false, message: "Enter a valid email and password." });
+  }
   try {
     let user = null;
     const patient = await User.findOne({ email });

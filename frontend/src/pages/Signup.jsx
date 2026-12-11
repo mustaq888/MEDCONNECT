@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import signupImg from "../assets/images/signup.gif";
 import { Link, useNavigate } from "react-router-dom";
 import uploadImageToCloudinary from "../utils/uploadCloudinary";
-import { BASE_URL } from "../config";
+import { authRequest } from "../utils/authRequest.js";
 import { toast } from "react-toastify";
 import { HashLoader } from "react-spinners";
 
@@ -39,18 +39,7 @@ const Signup = () => {
     event.preventDefault();
     setLoading(true);
     try {
-      const res = await fetch(`${BASE_URL}/auth/register`, {
-        method: "post",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-      const { message } = await res.json();
-
-      if (!res.ok) {
-        throw new Error(message);
-      }
+      const { message } = await authRequest("register", formData);
 
       toast.success(message);
       navigate("/login");
