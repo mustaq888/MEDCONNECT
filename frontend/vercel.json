@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/v1/auth/:action",
+      "destination": "https://medconnect-api-six.vercel.app/api/v1/auth/:action"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
