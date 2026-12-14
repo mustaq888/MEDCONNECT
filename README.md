@@ -25,3 +25,7 @@ Use `npm run build` and `npm run lint` from frontend. Database-backed routes req
 - [API root](https://medconnect-api-six.vercel.app)
 
 Educational demo only. Do not enter real patient, payment or credential data. No claim of production health-care compliance.
+
+## Live API limitations (December 14, 2026)
+
+The API root returns a liveness response. The deployed service currently mounts only authentication routes; other database-backed routes are deliberately omitted on Vercel. MongoDB configuration is not present in the production environment. Account, doctor, review and booking workflows have not been verified live. Configure a dedicated demo database securely before enabling additional routes; do not use real patient data.
