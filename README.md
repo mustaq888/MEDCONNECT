@@ -1,17 +1,27 @@
 # MEDCONNECT
 
-Healthcare-themed web application portfolio repository.
+Healthcare-themed team/portfolio web application with a React frontend and an Express/MongoDB backend. The repository includes authentication, user, doctor, review and booking API routes; deployment readiness does not establish clinical or payment functionality.
 
-## Verified frontend stack
-React 18, Vite, React Router, Tailwind CSS tooling.
+## Technology
+React 18, Vite, React Router, Tailwind CSS; Node.js, Express, Mongoose/MongoDB, JWT and bcrypt.
 
-## Local frontend setup
+## Run locally
+```sh
+cd backend
+npm ci
+# Configure MONGO_URL and JWT_SECRET_KEY in a local, ignored environment file.
+npm start
+```
+In a second terminal:
 ```sh
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
+Use `npm run build` and `npm run lint` from frontend. Database-backed routes require valid MongoDB configuration; API root is a liveness check only. Never commit secrets.
 
-Run `npm run build` and `npm run lint` from the frontend directory for build and lint checks. Backend configuration and end-to-end functionality require separate verification. Do not enter real patient or payment information into an unverified demo.
+## Deployment
+- [Vercel demo](https://medconnect-vert.vercel.app) (frontend)
+- [API root](https://medconnect-api-six.vercel.app)
 
-[Developer profile](https://github.com/mustaq888)
+Educational demo only. Do not enter real patient, payment or credential data. No claim of production health-care compliance.
